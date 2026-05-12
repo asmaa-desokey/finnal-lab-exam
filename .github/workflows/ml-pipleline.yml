@@ -1,0 +1,34 @@
+name: ml_pieline
+on: [push]
+jobs:
+ validation:
+   runs-on: ubundu-latest
+   steps:
+    - name: checkedout
+      uses: actions/checkout@v4
+    - name: runval
+      run: echo "runing validation"
+ train:
+   needs: validation
+   if: success() && contains(github.event.head_commit.message,'[train]')
+   runs-on: ubuntu-latest
+   steps:
+      - name: checkedout
+        uses: actions/checkout@v4
+      - name: runtr
+        run: echo "runing training"
+ evaliation:
+   needs: train
+   runs-on: ubuntu-latest
+   steps:
+     - name: checkedout
+       uses: actions/checkout@v4
+     - name: runev
+       run: echo "ello"
+     - name: uploadf
+       if : failure()
+       uses: actions/upload-artifact@v4
+       with:
+        name: evaluation_log
+        path: evaluation_log.txt
+   
